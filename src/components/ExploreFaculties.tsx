@@ -16,15 +16,6 @@ export function ExploreFaculties() {
     f.programs.some((p) => p.level === 'masters')
   );
 
-  const bachelorProgramCount = FACULTIES.reduce(
-    (sum, f) => sum + f.programs.filter((p) => p.level === 'bachelor').length,
-    0
-  );
-  const mastersProgramCount = FACULTIES.reduce(
-    (sum, f) => sum + f.programs.filter((p) => p.level === 'masters').length,
-    0
-  );
-
   const visibleFaculties =
     activeLevel === 'bachelor' ? bachelorFaculties : mastersFaculties;
 
@@ -34,9 +25,9 @@ export function ExploreFaculties() {
       className="bg-[#F5F7F3] py-20 sm:py-28 border-b border-[#174C3C]/10"
     >
       <div className="editorial-container">
-        {/* Top Heading + Total Faculty Count Summary */}
+        {/* Top Heading + /Bachelor & /Masters Slash Tabs Aligned Right */}
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-[#174C3C]/12">
             <div className="max-w-2xl">
               <SectionEyebrow text="Academic Structure" />
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold uppercase tracking-tight leading-[1.08] text-[#26332D]">
@@ -48,42 +39,11 @@ export function ExploreFaculties() {
               </p>
             </div>
 
-            {/* Total Count Indicator: Overall, Bachelor's & Master's */}
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8 border-t lg:border-t-0 lg:border-l border-[#174C3C]/15 pt-5 lg:pt-0 lg:pl-8">
-              <div>
-                <div className="font-serif text-3xl font-semibold text-[#174C3C] tabular-nums leading-none">
-                  0{FACULTIES.length}
-                </div>
-                <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#55645D] mt-1.5">
-                  Total Faculties
-                </div>
-              </div>
-              <div className="h-8 w-px bg-[#174C3C]/15" aria-hidden="true" />
-              <div>
-                <div className="font-serif text-3xl font-semibold text-[#174C3C] tabular-nums leading-none">
-                  0{bachelorFaculties.length}
-                </div>
-                <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#55645D] mt-1.5">
-                  Bachelor ({bachelorProgramCount} Degrees)
-                </div>
-              </div>
-              <div className="h-8 w-px bg-[#174C3C]/15" aria-hidden="true" />
-              <div>
-                <div className="font-serif text-3xl font-semibold text-[#174C3C] tabular-nums leading-none">
-                  0{mastersFaculties.length}
-                </div>
-                <div className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#55645D] mt-1.5">
-                  Masters ({mastersProgramCount} Degrees)
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Reference-Style /Bachelor & /Masters Slash Tabs */}
-        <Reveal delayMs={40}>
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-9 pb-4 border-b border-[#174C3C]/12">
-            <div className="flex items-center gap-7 sm:gap-10" role="tablist" aria-label="Filter faculties by degree level">
+            <div
+              className="flex items-center gap-7 sm:gap-10 shrink-0"
+              role="tablist"
+              aria-label="Filter faculties by degree level"
+            >
               <button
                 type="button"
                 role="tab"
@@ -125,18 +85,6 @@ export function ExploreFaculties() {
                   ({mastersFaculties.length})
                 </span>
               </button>
-            </div>
-
-            <div className="text-xs font-medium text-[#55645D] tabular-nums">
-              Showing{' '}
-              <strong className="text-[#174C3C]">
-                {visibleFaculties.length}{' '}
-                {visibleFaculties.length === 1 ? 'Faculty' : 'Faculties'}
-              </strong>{' '}
-              ·{' '}
-              {activeLevel === 'bachelor'
-                ? `${bachelorProgramCount} Undergraduate Programs`
-                : `${mastersProgramCount} Graduate Programs`}
             </div>
           </div>
         </Reveal>

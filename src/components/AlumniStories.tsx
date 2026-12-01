@@ -1,11 +1,20 @@
 import { useState } from 'react';
-import { ArrowUpRight, Briefcase, GraduationCap, Info } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Info } from 'lucide-react';
 import { ALUMNI_DEMO_STORIES, UNIVERSITY_INFO } from '../data/bauetData';
 import { Reveal, SectionEyebrow } from './RevealSection';
 
 export function AlumniStories() {
-  const [selectedId, setSelectedId] = useState(ALUMNI_DEMO_STORIES[0].id);
-  const active = ALUMNI_DEMO_STORIES.find((a) => a.id === selectedId) || ALUMNI_DEMO_STORIES[0];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = ALUMNI_DEMO_STORIES.length;
+  const active = ALUMNI_DEMO_STORIES[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
 
   return (
     <section
@@ -14,132 +23,110 @@ export function AlumniStories() {
     >
       <div className="editorial-container">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <SectionEyebrow text="Alumni Success Stories" />
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.14] text-[#26332D]">
-                Graduates Shaping Engineering &amp; Industry
-              </h2>
-            </div>
-
-            {/* Transparent disclosure badge per proposal integrity */}
-            <div className="inline-flex items-start gap-2.5 px-4 py-2.5 bg-[#E5EDE7] border border-[#174C3C]/15 text-xs text-[#26332D] max-w-md">
-              <Info className="w-4 h-4 text-[#C5A052] shrink-0 mt-0.5" />
-              <span>
-                <strong>Demonstration Content:</strong> Sample graduate profiles shown below as
-                placeholder storytelling while BAUET’s official Alumni Portal is under expansion.
-              </span>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Featured Storyteller Narrative */}
-          <Reveal className="lg:col-span-7">
-            <div className="h-full bg-[#174C3C] text-[#F5F7F3] p-8 sm:p-10 border-l-4 border-l-[#C5A052] flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 lg:divide-x lg:divide-[#174C3C]/12">
+            {/* Left Column: Preserved Exact Title + Subtle Demonstration Disclosure */}
+            <div className="lg:col-span-4 lg:pr-12 flex flex-col justify-between gap-8">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#D9BA76]">
-                    {active.batch} · Sample Alumni Profile
-                  </span>
-                  <span className="px-2.5 py-0.5 border border-[#C5A052]/40 text-[10px] uppercase tracking-[0.16em] text-[#D9BA76]">
-                    Demonstration Profile
+                <SectionEyebrow text="Alumni Success Stories" />
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.14] text-[#26332D]">
+                  Graduates Shaping Engineering &amp; Industry
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                <div className="inline-flex items-start gap-2 text-xs text-[#55645D] leading-relaxed">
+                  <Info className="w-4 h-4 text-[#C5A052] shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-[#26332D]">Demonstration Content:</strong> Sample
+                    graduate profiles shown while BAUET’s official Alumni Portal is under
+                    expansion.
                   </span>
                 </div>
 
-                <blockquote className="font-editorial italic text-xl sm:text-2xl text-[#F5F7F3] leading-relaxed">
+                <div>
+                  <a
+                    href={UNIVERSITY_INFO.alumniUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#174C3C] pb-1 border-b border-[#174C3C]/35 hover:border-[#C5A052] hover:text-[#193B55] transition-colors"
+                  >
+                    <span>Explore Alumni Network</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A052]" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Reference-Aligned Editorial Quote + Avatar + Left/Right Arrows */}
+            <div className="lg:col-span-8 lg:pl-14 flex flex-col justify-between">
+              <div>
+                <blockquote className="text-xl sm:text-2xl lg:text-[1.68rem] font-normal text-[#26332D] leading-[1.48] tracking-[-0.01em]">
                   “{active.quote}”
                 </blockquote>
 
-                <p className="mt-6 text-sm text-[#E5EDE7]/85 leading-relaxed">
-                  <strong className="text-[#D9BA76]">Career Milestone:</strong> {active.achievement}
+                <p className="mt-5 text-xs sm:text-[13.5px] text-[#55645D] leading-relaxed max-w-2xl">
+                  <strong className="text-[#174C3C]">Career Achievement:</strong>{' '}
+                  {active.achievement}
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#F5F7F3]/15 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[#0F3529] border border-[#C5A052]/60 flex items-center justify-center font-serif text-lg font-semibold text-[#D9BA76]">
-                    {active.initials}
+              <div className="mt-10 pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                {/* Graduate Profile Stack */}
+                <div>
+                  <div
+                    className="w-20 h-20 rounded-xl bg-gradient-to-br from-[#174C3C] via-[#193B55] to-[#0F3529] border border-[#C5A052]/45 flex flex-col items-center justify-center shadow-sm mb-4"
+                    aria-hidden="true"
+                  >
+                    <span className="font-serif text-2xl font-semibold text-[#D9BA76] tracking-wide">
+                      {active.initials}
+                    </span>
+                    <span className="text-[8.5px] uppercase tracking-[0.18em] text-[#E5EDE7]/75 mt-0.5">
+                      Alumni
+                    </span>
                   </div>
-                  <div>
-                    <div className="font-serif text-lg font-semibold text-[#F5F7F3]">
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm sm:text-[15px] font-semibold text-[#174C3C]">
                       {active.name}
-                    </div>
-                    <div className="text-xs text-[#E5EDE7]/80">
-                      {active.designation} · {active.organization}
-                    </div>
-                    <div className="text-[11px] text-[#D9BA76] mt-0.5">{active.department}</div>
+                    </h3>
+                    <span className="px-2 py-0.5 bg-[#E5EDE7] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#174C3C]">
+                      Sample Profile
+                    </span>
                   </div>
+                  <p className="text-xs text-[#55645D] mt-1">
+                    {active.designation} · {active.organization}
+                  </p>
+                  <p className="text-xs text-[#55645D] mt-0.5">
+                    {active.department} · {active.batch}
+                  </p>
+                </div>
+
+                {/* Circular Left / Right Arrow Navigation */}
+                <div className="flex items-center gap-3 self-start sm:self-end">
+                  <span className="text-xs font-medium text-[#55645D] tabular-nums mr-1">
+                    0{activeIndex + 1} / 0{total}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous alumni story"
+                    className="w-10 h-10 rounded-full bg-[#E5EDE7] text-[#174C3C] flex items-center justify-center transition-colors hover:bg-[#174C3C] hover:text-[#F5F7F3] focus:outline-none focus:ring-2 focus:ring-[#C5A052]"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next alumni story"
+                    className="w-10 h-10 rounded-full bg-[#174C3C] text-[#F5F7F3] flex items-center justify-center transition-colors hover:bg-[#C5A052] hover:text-[#0F3529] focus:outline-none focus:ring-2 focus:ring-[#C5A052]"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             </div>
-          </Reveal>
-
-          {/* Selectable Graduate Index */}
-          <Reveal delayMs={80} className="lg:col-span-5">
-            <div className="h-full flex flex-col justify-between gap-4">
-              <div className="space-y-3">
-                {ALUMNI_DEMO_STORIES.map((story) => {
-                  const isSelected = story.id === active.id;
-                  return (
-                    <button
-                      key={story.id}
-                      type="button"
-                      onClick={() => setSelectedId(story.id)}
-                      className={`w-full text-left p-5 border transition-all duration-200 flex items-start gap-4 ${
-                        isSelected
-                          ? 'bg-white border-[#174C3C] border-l-4 border-l-[#C5A052] shadow-sm'
-                          : 'bg-[#E5EDE7]/45 border-[#174C3C]/12 hover:bg-white'
-                      }`}
-                    >
-                      <div
-                        className={`w-11 h-11 shrink-0 flex items-center justify-center font-serif font-semibold text-sm border ${
-                          isSelected
-                            ? 'bg-[#174C3C] text-[#D9BA76] border-[#174C3C]'
-                            : 'bg-[#F5F7F3] text-[#174C3C] border-[#174C3C]/20'
-                        }`}
-                      >
-                        {story.initials}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <h3 className="font-serif text-base font-semibold text-[#174C3C] truncate">
-                            {story.name}
-                          </h3>
-                        </div>
-                        <p className="text-xs font-medium text-[#26332D] mt-0.5 flex items-center gap-1.5">
-                          <Briefcase className="w-3 h-3 text-[#C5A052] shrink-0" />
-                          <span className="truncate">{story.designation}</span>
-                        </p>
-                        <p className="text-[11px] text-[#55645D] mt-0.5 flex items-center gap-1.5">
-                          <GraduationCap className="w-3 h-3 text-[#174C3C] shrink-0" />
-                          <span className="truncate">
-                            {story.department} · {story.batch}
-                          </span>
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#174C3C]/12">
-                <span className="text-xs text-[#55645D]">
-                  4,500+ students &amp; alumni community
-                </span>
-                <a
-                  href={UNIVERSITY_INFO.alumniUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#193B55] text-[#F5F7F3] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#174C3C] transition-colors"
-                >
-                  <span>Explore Alumni Network</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A052]" />
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
