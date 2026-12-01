@@ -1,115 +1,122 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { Reveal, SectionEyebrow } from './RevealSection';
 
 export function AboutBauet() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <section id="about-bauet" className="bg-[#E5EDE7]/45 py-20 sm:py-28">
+    <section
+      id="about-bauet"
+      className="bg-[#F5F7F3] py-20 sm:py-28 border-b border-[#174C3C]/10"
+    >
       <div className="editorial-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Architectural Campus Composition */}
+          {/* Left: Staggered Dual-Photo Composition + Circular Stamp */}
           <div className="lg:col-span-6">
             <Reveal>
-              <div className="relative">
-                {/* Offset gold architectural frame */}
-                <div
-                  className="hidden sm:block absolute -top-4 -left-4 w-full h-full border border-[#C5A052]/55 pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="relative overflow-hidden bg-[#174C3C]">
+              <div className="relative max-w-xl mx-auto lg:mx-0 pb-4">
+                {/* Primary Upper-Left Campus Photograph */}
+                <div className="w-[78%] sm:w-[74%] overflow-hidden bg-[#174C3C] shadow-md">
                   <img
                     src="/images/bauet/campus-arch.jpg"
                     alt="BAUET Permanent Academic Buildings and Central Pond at Qadirabad Cantonment"
-                    className="w-full aspect-[16/11] object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    className="w-full aspect-[4/4.2] object-cover object-left transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
 
-                {/* Emblem & Heritage Plaque */}
-                <div className="mt-5 sm:mt-0 sm:absolute sm:-bottom-7 sm:right-6 bg-[#174C3C] text-[#F5F7F3] px-6 py-4 border-l-4 border-l-[#C5A052] shadow-xl max-w-sm">
-                  <div className="flex items-center gap-3.5">
-                    <img
-                      src="/images/bauet/logo.png"
-                      alt="BAUET Emblem"
-                      className="w-11 h-11 object-contain bg-[#F5F7F3]/95 p-1"
-                    />
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.2em] text-[#D9BA76] font-semibold">
-                        Institutional Crest
-                      </div>
-                      <div className="font-serif text-sm font-semibold text-[#F5F7F3]">
-                        Motto: “Knowledge &amp; Technology”
-                      </div>
-                    </div>
-                  </div>
+                {/* Secondary Overlapping Lower-Right Campus Photograph */}
+                <div className="relative z-10 w-[56%] sm:w-[54%] ml-auto -mt-24 sm:-mt-32 border-[6px] border-[#F5F7F3] bg-[#174C3C] shadow-xl overflow-hidden">
+                  <img
+                    src="/images/bauet/armed-forces-day.jpeg"
+                    alt="BAUET Campus Monument Courtyard at Qadirabad Cantonment"
+                    className="w-full aspect-[4/3.6] object-cover transition-transform duration-700 hover:scale-[1.04]"
+                  />
                 </div>
+
+                {/* Circular Rotating Stamp Badge at Photo Intersection */}
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  aria-label="Explore BAUET institutional charter and emblem"
+                  className="group absolute z-20 left-[38%] sm:left-[40%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#174C3C] text-[#F5F7F3] border-2 border-[#C5A052]/65 shadow-[0_18px_40px_-12px_rgba(15,53,41,0.55)] flex items-center justify-center transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#C5A052]"
+                >
+                  <svg
+                    viewBox="0 0 120 120"
+                    className="w-full h-full p-1.5 transition-transform duration-700 group-hover:rotate-45"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <path
+                        id="bauet-circle-text"
+                        d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+                      />
+                    </defs>
+                    <text
+                      fill="#F5F7F3"
+                      fontSize="9.2"
+                      fontWeight="600"
+                      letterSpacing="2.1"
+                    >
+                      <textPath href="#bauet-circle-text" startOffset="0%">
+                        EXPLORE BAUET • EST. 2015 •
+                      </textPath>
+                    </text>
+                  </svg>
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <ArrowUpRight className="w-5 h-5 text-[#D9BA76] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </button>
               </div>
             </Reveal>
           </div>
 
-          {/* Right: Editorial Institutional Narrative */}
-          <div className="lg:col-span-6 lg:pt-2">
+          {/* Right: Editorial Heading, Intro, Outlined EST. 2015 & Link CTA */}
+          <div className="lg:col-span-6">
             <Reveal delayMs={100}>
               <SectionEyebrow text="About BAUET" />
 
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.14] text-[#26332D]">
-                An Institution Built on Knowledge, Discipline &amp; Innovation.
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold uppercase leading-[1.1] tracking-tight text-[#26332D]">
+                An Institution Built on Knowledge, Discipline &amp; Innovation
               </h2>
 
-              <p className="mt-6 text-[15.5px] text-[#26332D]/85 leading-relaxed">
+              <p className="mt-5 text-sm sm:text-[15px] text-[#55645D] leading-relaxed max-w-xl">
                 Bangladesh Army University of Engineering &amp; Technology (BAUET) commenced its
-                academic journey on <strong>15 January 2015</strong> at Qadirabad Cantonment in
-                Dayarampur, Natore—a serene educational hub linking Rajshahi, Pabna, Bogura, and
-                Kushtia. Established under the sponsorship of the Bangladesh Army, BAUET operates on
-                its own permanent campus with UGC-approved curricula.
+                academic journey on <strong className="text-[#26332D]">15 January 2015</strong> at
+                Qadirabad Cantonment in Dayarampur, Natore. Sponsored by the Bangladesh Army on a
+                permanent green campus with UGC-approved curricula, modern laboratories, and 100%
+                residential facilities, BAUET fosters engineering excellence and ethical leadership.
               </p>
 
-              <p className="mt-4 text-[15.5px] text-[#55645D] leading-relaxed">
-                Combining modern engineering laboratories, smart classrooms, broadband campus Wi-Fi,
-                and 100% residential hall facilities, BAUET cultivates technologically advanced
-                intellectual leaders grounded in ethics, discipline, and national purpose.
-              </p>
-
-              {/* Mission & Vision Architectural Highlight */}
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-7 border-t border-[#174C3C]/15">
-                <div>
-                  <h3 className="font-serif text-lg font-semibold text-[#174C3C] flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 bg-[#C5A052]" />
-                    Our Vision
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-[13px] text-[#55645D] leading-relaxed">
-                    To transform into a leading center of excellence in Science, Engineering, and
-                    Technology through innovative multidisciplinary education and extensive research.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="font-serif text-lg font-semibold text-[#174C3C] flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 bg-[#C5A052]" />
-                    Our Mission
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-[13px] text-[#55645D] leading-relaxed">
-                    To produce ethical, technologically advanced leaders and foster academia-industry
-                    research collaboration for sustainable national and global progress.
-                  </p>
-                </div>
+              {/* Signature Outlined Display Watermark */}
+              <div
+                className="mt-8 mb-8 font-sans text-5xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-[0.06em] leading-none select-none"
+                style={{
+                  color: 'transparent',
+                  WebkitTextStroke: '1.25px rgba(23, 76, 60, 0.28)',
+                }}
+                aria-hidden="true"
+              >
+                EST. 2015
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="flex flex-wrap items-center gap-7">
+                <a
+                  href="#admissions-programs"
+                  className="group inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold tracking-wide text-[#174C3C] pb-1 border-b border-[#174C3C]/45 hover:border-[#C5A052] hover:text-[#193B55] transition-colors"
+                >
+                  <span>View Our Programs</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A052] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="group inline-flex items-center gap-3 px-6 py-3.5 bg-[#174C3C] text-[#F5F7F3] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#193B55] transition-colors"
+                  className="group inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold tracking-wide text-[#55645D] pb-1 border-b border-[#55645D]/35 hover:border-[#174C3C] hover:text-[#174C3C] transition-colors"
                 >
                   <span>Explore Our University</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A052] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
-
-                <span className="inline-flex items-center gap-2 text-xs font-medium text-[#174C3C]">
-                  <ShieldCheck className="w-4 h-4 text-[#C5A052]" />
-                  Permanent Campus · 100% Residential
-                </span>
               </div>
             </Reveal>
           </div>

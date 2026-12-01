@@ -1,210 +1,197 @@
 import { useState } from 'react';
-import { ArrowUpRight, Bell, Calendar } from 'lucide-react';
+import { ArrowUpRight, Calendar, MapPin } from 'lucide-react';
 import { FEATURED_NEWS, NOTICES, type NoticeItem } from '../data/bauetData';
 import { Reveal, SectionEyebrow } from './RevealSection';
 
-type NoticeFilter = 'All' | 'Admission' | 'Examination' | 'Tender';
+type NoticeFilter = 'Latest' | 'Admission' | 'Exam' | 'Tender';
+
+const EVENT_LOCATIONS: Record<string, string> = {
+  'sports-achievement-2026': 'National Judo Championship, Dhaka',
+  'armed-forces-day-2026': 'BAUET Campus, Qadirabad',
+  'founder-vc-visit-2026': 'Qadirabad Cantonment, Natore',
+  'academic-council-29': 'BAUET Conference Hall, Natore',
+};
+
+function splitDate(dateStr: string): { day: string; month: string } {
+  const parts = dateStr.trim().split(/\s+/);
+  return {
+    day: parts[0] || '',
+    month: parts[1] || '',
+  };
+}
 
 export function NewsNotices() {
-  const [filter, setFilter] = useState<NoticeFilter>('All');
-
-  const leadNews = FEATURED_NEWS[0];
-  const secondaryNews = FEATURED_NEWS.slice(1);
+  const [filter, setFilter] = useState<NoticeFilter>('Latest');
 
   const filteredNotices: NoticeItem[] =
-    filter === 'All'
+    filter === 'Latest'
       ? NOTICES
-      : NOTICES.filter((n) =>
-          filter === 'Tender'
-            ? n.category === 'Tender' || n.category === 'Career'
-            : n.category === filter
-        );
+      : NOTICES.filter((n) => {
+          if (filter === 'Exam') return n.category === 'Examination';
+          if (filter === 'Tender') return n.category === 'Tender' || n.category === 'Career';
+          return n.category === filter;
+        });
 
   return (
-    <section id="news-notices" className="bg-[#E5EDE7]/40 py-20 sm:py-28 border-t border-[#174C3C]/10">
+    <section
+      id="news-notices"
+      className="bg-[#E5EDE7]/35 py-20 sm:py-28 border-t border-[#174C3C]/10"
+    >
       <div className="editorial-container">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div>
-              <SectionEyebrow text="News & Official Notices" />
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.14] text-[#26332D]">
-                Campus Chronicles &amp; Academic Circulars
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-5 text-xs font-semibold uppercase tracking-[0.14em]">
-              <a
-                href="https://bauet.ac.bd/category/news-events/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#174C3C] hover:text-[#193B55] inline-flex items-center gap-1"
-              >
-                All News &amp; Events <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A052]" />
-              </a>
-              <a
-                href="https://bauet.ac.bd/category/notice/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#174C3C] hover:text-[#193B55] inline-flex items-center gap-1"
-              >
-                All Notices <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A052]" />
-              </a>
-            </div>
-          </div>
+          <SectionEyebrow text="Events & Notice" />
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left 7 cols: Featured News & Campus Stories */}
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left 7 cols: Events List with Outlined Numbers */}
+          <div className="lg:col-span-7">
             <Reveal>
-              <article className="group bg-white border border-[#174C3C]/12 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
-                <div className="sm:col-span-6 overflow-hidden bg-[#174C3C]">
-                  <img
-                    src={leadNews.image}
-                    alt={leadNews.title}
-                    className="w-full h-full min-h-[220px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="sm:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#C5A052]">
-                      <span>{leadNews.category}</span>
-                      <span className="text-[#26332D]/25">·</span>
-                      <span className="text-[#55645D] tabular-nums">{leadNews.date}</span>
-                    </div>
-                    <h3 className="mt-2.5 font-serif text-xl font-semibold text-[#174C3C] leading-snug group-hover:text-[#193B55] transition-colors">
-                      {leadNews.title}
-                    </h3>
-                    <p className="mt-3 text-xs sm:text-[13px] text-[#55645D] leading-relaxed">
-                      {leadNews.excerpt}
-                    </p>
-                  </div>
-                  <a
-                    href={leadNews.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#174C3C] hover:text-[#C5A052]"
-                  >
-                    Read Story <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
+              <div className="flex items-center justify-between gap-4 mb-7">
+                <h2 className="font-serif text-3xl sm:text-[2.35rem] font-normal text-[#174C3C] leading-none">
+                  Events
+                </h2>
+                <a
+                  href="https://bauet.ac.bd/category/news-events/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 text-xs font-semibold text-[#26332D] hover:text-[#174C3C] transition-colors"
+                >
+                  <span>All Events</span>
+                  <span className="w-7 h-7 rounded-full border border-[#174C3C]/25 flex items-center justify-center group-hover:bg-[#174C3C] group-hover:border-[#174C3C] group-hover:text-[#F5F7F3] transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+              </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              {secondaryNews.map((item, idx) => (
-                <Reveal key={item.id} delayMs={idx * 60}>
-                  <article className="group h-full bg-white border border-[#174C3C]/12 flex flex-col">
-                    <div className="overflow-hidden aspect-[16/10] bg-[#174C3C]">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+            <div className="space-y-4">
+              {FEATURED_NEWS.map((eventItem, idx) => (
+                <Reveal key={eventItem.id} delayMs={idx * 60}>
+                  <a
+                    href={eventItem.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 bg-white border border-[#174C3C]/10 rounded-lg p-5 sm:p-7 transition-all duration-300 hover:border-[#C5A052]/65 hover:shadow-[0_16px_38px_-22px_rgba(15,53,41,0.28)]"
+                  >
+                    {/* Hollow Outlined Number */}
+                    <div
+                      className="font-serif text-5xl sm:text-[3.35rem] font-semibold leading-none tabular-nums select-none shrink-0 sm:w-16"
+                      style={{
+                        color: 'transparent',
+                        WebkitTextStroke: '1.25px rgba(23, 76, 60, 0.36)',
+                      }}
+                    >
+                      0{idx + 1}
                     </div>
-                    <div className="p-4 flex-1 flex flex-col">
-                      <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C5A052] tabular-nums">
-                        {item.date}
-                      </div>
-                      <h4 className="mt-1.5 font-serif text-base font-semibold text-[#174C3C] leading-snug group-hover:text-[#193B55]">
-                        {item.title}
-                      </h4>
-                      <div className="mt-auto pt-3">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#174C3C]"
-                        >
-                          Read More <ArrowUpRight className="w-3 h-3 text-[#C5A052]" />
-                        </a>
+
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-serif text-lg sm:text-[1.22rem] font-semibold text-[#174C3C] group-hover:text-[#193B55] leading-snug transition-colors">
+                        {eventItem.title}
+                      </h3>
+
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#55645D]">
+                        <span className="inline-flex items-center gap-1.5 tabular-nums">
+                          <Calendar className="w-3.5 h-3.5 text-[#174C3C]/75" />
+                          {eventItem.date}
+                        </span>
+                        <span className="text-[#C5A052] font-semibold">
+                          {eventItem.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#174C3C]/25">
+                          <MapPin className="w-3.5 h-3.5 text-[#174C3C]/75 shrink-0" />
+                          {EVENT_LOCATIONS[eventItem.id] || 'BAUET Campus, Natore'}
+                        </span>
                       </div>
                     </div>
-                  </article>
+                  </a>
                 </Reveal>
               ))}
             </div>
           </div>
 
-          {/* Right 5 cols: Official Compact Notice Board */}
-          <Reveal delayMs={100} className="lg:col-span-5">
-            <div className="bg-white border border-[#174C3C]/18">
-              <div className="bg-[#174C3C] text-[#F5F7F3] px-5 py-4 flex items-center justify-between border-b-2 border-b-[#C5A052]">
-                <div className="flex items-center gap-2.5">
-                  <Bell className="w-4 h-4 text-[#C5A052]" />
-                  <h3 className="font-serif text-lg font-semibold">Official Notice Board</h3>
-                </div>
-                <span className="text-[10px] uppercase tracking-[0.18em] text-[#D9BA76] font-semibold">
-                  2026 Circulars
-                </span>
-              </div>
-
-              {/* Filter Tabs */}
-              <div className="flex border-b border-[#174C3C]/12 bg-[#F5F7F3]">
-                {(['All', 'Admission', 'Examination', 'Tender'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setFilter(tab)}
-                    className={`flex-1 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                      filter === tab
-                        ? 'bg-white text-[#174C3C] border-b-2 border-b-[#C5A052]'
-                        : 'text-[#55645D] hover:text-[#174C3C]'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-
-              {/* Notice List */}
-              <div className="divide-y divide-[#174C3C]/10 max-h-[450px] overflow-y-auto">
-                {filteredNotices.map((notice) => (
-                  <a
-                    key={notice.id}
-                    href={notice.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block px-5 py-4 hover:bg-[#E5EDE7]/45 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#193B55]">
-                        {notice.important && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C5A052]" />
-                        )}
-                        {notice.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[#55645D] tabular-nums">
-                        <Calendar className="w-3 h-3 text-[#C5A052]" />
-                        {notice.date}
-                      </span>
-                    </div>
-                    <h4 className="text-[13.5px] font-semibold text-[#174C3C] group-hover:text-[#193B55] leading-snug">
-                      {notice.title}
-                    </h4>
-                    <p className="mt-1 text-xs text-[#55645D] line-clamp-2">
-                      {notice.summary}
-                    </p>
-                  </a>
-                ))}
-              </div>
-
-              <div className="px-5 py-3.5 bg-[#F5F7F3] border-t border-[#174C3C]/12 flex items-center justify-between text-xs">
-                <a
-                  href="https://bauet.ac.bd/category/exam-notice/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#193B55] hover:text-[#174C3C]"
-                >
-                  Exam Notices →
-                </a>
+          {/* Right 5 cols: Notice with Pill Tabs & Scrollable List */}
+          <Reveal delayMs={90} className="lg:col-span-5">
+            <div>
+              {/* Header: Notice + See All */}
+              <div className="flex items-center justify-between gap-4 mb-7">
+                <h2 className="font-serif text-3xl sm:text-[2.35rem] font-normal text-[#174C3C] leading-none">
+                  Notice
+                </h2>
                 <a
                   href="https://bauet.ac.bd/category/notice/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#174C3C] hover:text-[#C5A052]"
+                  className="group inline-flex items-center gap-2.5 text-xs font-semibold text-[#26332D] hover:text-[#174C3C] transition-colors"
                 >
-                  View All Notices →
+                  <span>See All</span>
+                  <span className="w-8 h-8 rounded-full bg-[#174C3C] text-[#F5F7F3] flex items-center justify-center transition-colors group-hover:bg-[#C5A052] group-hover:text-[#0F3529]">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
                 </a>
+              </div>
+
+              {/* Pill Filter Tabs */}
+              <div
+                className="flex flex-wrap items-center gap-2.5 mb-6"
+                role="tablist"
+                aria-label="Filter university notices"
+              >
+                {(['Latest', 'Admission', 'Exam', 'Tender'] as const).map((tab) => {
+                  const active = filter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setFilter(tab)}
+                      className={`px-5 py-2 rounded-full text-xs font-semibold transition-all border ${
+                        active
+                          ? 'bg-[#174C3C] text-[#F5F7F3] border-[#174C3C] shadow-sm'
+                          : 'bg-white text-[#26332D] border-[#174C3C]/12 hover:border-[#174C3C]/40 hover:text-[#174C3C]'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Scrollable Clean Hairline-Divided Notice Feed */}
+              <div className="max-h-[430px] overflow-y-auto pr-3 divide-y divide-[#174C3C]/12">
+                {filteredNotices.map((notice) => {
+                  const { day, month } = splitDate(notice.date);
+                  return (
+                    <a
+                      key={notice.id}
+                      href={notice.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-5 py-4 first:pt-2 hover:bg-white/60 px-2 -mx-2 rounded transition-colors"
+                    >
+                      <div className="w-11 shrink-0 tabular-nums">
+                        <div className="font-serif text-lg font-semibold text-[#174C3C] leading-none">
+                          {day}
+                        </div>
+                        <div className="text-[11px] font-medium text-[#55645D] mt-1">
+                          {month}
+                        </div>
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-[13.5px] sm:text-sm font-medium text-[#26332D] group-hover:text-[#174C3C] leading-relaxed transition-colors">
+                          {notice.title}
+                        </h3>
+                        <span className="inline-flex items-center gap-1.5 mt-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#55645D]">
+                          {notice.important && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A052]" />
+                          )}
+                          {notice.category}
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </Reveal>

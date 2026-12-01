@@ -7,6 +7,7 @@ export interface Faculty {
   programs: {
     name: string;
     degree: string;
+    level: 'bachelor' | 'masters';
     credits: string;
     duration: string;
   }[];
@@ -155,7 +156,7 @@ export const NAV_ITEMS = [
       { label: 'Campus & Architecture', href: '#campus-life', desc: 'Tranquil green campus at Qadirabad Cantonment' },
       { label: 'Residential Halls & Dining', href: '#campus-life', desc: 'Bonolata Hall, Boral Hall & campus cafeteria' },
       { label: 'Student Clubs & IEEE Branch', href: '#campus-life', desc: '14 active clubs, robotics, debate & BNCC' },
-      { label: 'News, Events & Notices', href: '#news-notices', desc: 'Latest circulars, exams & campus announcements' },
+      { label: 'Events & Notice', href: '#news-notices', desc: 'Latest circulars, exams & campus announcements' },
     ],
   },
   {
@@ -210,9 +211,9 @@ export const FACULTIES: Faculty[] = [
       'Information & Communication Engineering (ICE)',
     ],
     programs: [
-      { name: 'B.Sc. in Computer Science & Engineering', degree: 'B.Sc. (Engg.)', credits: '163 Credits', duration: '4 Years' },
-      { name: 'B.Sc. in Electrical & Electronic Engineering', degree: 'B.Sc. (Engg.)', credits: '160 Credits', duration: '4 Years' },
-      { name: 'B.Sc. in Information & Communication Engineering', degree: 'B.Sc. (Engg.)', credits: '161 Credits', duration: '4 Years' },
+      { name: 'B.Sc. in Computer Science & Engineering', degree: 'B.Sc. (Engg.)', level: 'bachelor', credits: '163 Credits', duration: '4 Years' },
+      { name: 'B.Sc. in Electrical & Electronic Engineering', degree: 'B.Sc. (Engg.)', level: 'bachelor', credits: '160 Credits', duration: '4 Years' },
+      { name: 'B.Sc. in Information & Communication Engineering', degree: 'B.Sc. (Engg.)', level: 'bachelor', credits: '161 Credits', duration: '4 Years' },
     ],
     researchFocus: [
       'Deep Learning, Computer Vision & Bengali OCR',
@@ -232,7 +233,7 @@ export const FACULTIES: Faculty[] = [
       'Training structural, geotechnical, water-resource, and transportation engineers equipped to build resilient national infrastructure and sustainable environmental systems.',
     departments: ['Civil Engineering (CE)'],
     programs: [
-      { name: 'B.Sc. in Civil Engineering', degree: 'B.Sc. (Engg.)', credits: '163 Credits', duration: '4 Years' },
+      { name: 'B.Sc. in Civil Engineering', degree: 'B.Sc. (Engg.)', level: 'bachelor', credits: '163 Credits', duration: '4 Years' },
     ],
     researchFocus: [
       'Structural & Retrofitting Engineering',
@@ -252,7 +253,7 @@ export const FACULTIES: Faculty[] = [
       'Cultivating expertise in thermal engineering, computational fluid dynamics, automation, and industrial manufacturing with dedicated workshop and lab infrastructure.',
     departments: ['Mechanical Engineering (ME)'],
     programs: [
-      { name: 'B.Sc. in Mechanical Engineering', degree: 'B.Sc. (Engg.)', credits: '164 Credits', duration: '4 Years' },
+      { name: 'B.Sc. in Mechanical Engineering', degree: 'B.Sc. (Engg.)', level: 'bachelor', credits: '164 Credits', duration: '4 Years' },
     ],
     researchFocus: [
       'Aerothermodynamics & Computational Fluid Dynamics',
@@ -272,8 +273,8 @@ export const FACULTIES: Faculty[] = [
       'Preparing ethical business leaders, financial analysts, and entrepreneurs grounded in modern management science, corporate governance, and green finance.',
     departments: ['Business Administration (DBA)'],
     programs: [
-      { name: 'Bachelor of Business Administration (BBA)', degree: 'BBA', credits: '126 Credits', duration: '4 Years' },
-      { name: 'Master of Business Administration (MBA)', degree: 'MBA', credits: 'Graduate', duration: '1 Year' },
+      { name: 'Bachelor of Business Administration (BBA)', degree: 'BBA', level: 'bachelor', credits: '126 Credits', duration: '4 Years' },
+      { name: 'Master of Business Administration (MBA)', degree: 'MBA', level: 'masters', credits: 'Graduate', duration: '1 Year' },
     ],
     researchFocus: [
       'Corporate Governance & Green Financing',
@@ -293,7 +294,7 @@ export const FACULTIES: Faculty[] = [
       'Fostering legal scholarship, constitutional literacy, advocacy skills, and ethical jurisprudence through rigorous academic instruction and moot court engagement.',
     departments: ['Law and Justice'],
     programs: [
-      { name: 'Bachelor of Laws (LL.B Honors)', degree: 'LL.B (Hons.)', credits: '134 Credits', duration: '4 Years' },
+      { name: 'Bachelor of Laws (LL.B Honors)', degree: 'LL.B (Hons.)', level: 'bachelor', credits: '134 Credits', duration: '4 Years' },
     ],
     researchFocus: [
       'Constitutional & Administrative Law',
@@ -316,8 +317,8 @@ export const FACULTIES: Faculty[] = [
       'Mathematics, Physics, Chemistry & Sociology (Supporting)',
     ],
     programs: [
-      { name: 'B.A. (Hons) in English Language & Literature', degree: 'B.A. (Hons.)', credits: '132 Credits', duration: '4 Years' },
-      { name: 'M.A. in English', degree: 'M.A.', credits: 'Graduate', duration: '1 Year' },
+      { name: 'B.A. (Hons) in English Language & Literature', degree: 'B.A. (Hons.)', level: 'bachelor', credits: '132 Credits', duration: '4 Years' },
+      { name: 'M.A. in English', degree: 'M.A.', level: 'masters', credits: 'Graduate', duration: '1 Year' },
     ],
     researchFocus: [
       'Applied Linguistics, ELT & Translation Studies',

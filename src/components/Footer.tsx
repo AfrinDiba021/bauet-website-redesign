@@ -71,7 +71,7 @@ export function Footer() {
                 { label: 'Vice Chancellor’s Message', href: '#leadership-message' },
                 { label: 'Research & Journal', href: '#research-innovation' },
                 { label: 'Campus Life', href: '#campus-life' },
-                { label: 'News & Notices', href: '#news-notices' },
+                { label: 'Events & Notice', href: '#news-notices' },
               ].map((link) => (
                 <li key={link.label}>
                   <a href={link.href} className="hover:text-[#D9BA76] transition-colors">

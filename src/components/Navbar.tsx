@@ -113,25 +113,19 @@ export function Navbar() {
         }`}
       >
         <div className="editorial-container flex items-center justify-between gap-4 py-3.5">
-          {/* Official Emblem + University Name */}
+          {/* Official Emblem + BAUET Brand */}
           <a
             href="#top"
-            className="flex items-center gap-3.5 group shrink-0 max-w-[78%] sm:max-w-none"
+            className="flex items-center gap-3 group shrink-0"
           >
             <img
               src="/images/bauet/logo.png"
               alt="Official Emblem of Bangladesh Army University of Engineering & Technology (BAUET)"
               className="h-11 w-11 sm:h-12 sm:w-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
             />
-            <div className="leading-tight">
-              <span className="block font-serif text-[13px] sm:text-[16px] lg:text-[17px] font-semibold tracking-tight text-[#174C3C]">
-                Bangladesh Army University
-                <span className="block sm:inline"> of Engineering &amp; Technology</span>
-              </span>
-              <span className="block text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#55645D] mt-0.5">
-                Qadirabad Cantonment · Knowledge &amp; Technology
-              </span>
-            </div>
+            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-[0.06em] text-[#174C3C]">
+              BAUET
+            </span>
           </a>
 
           {/* Desktop Navigation */}
