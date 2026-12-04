@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { Reveal, SectionEyebrow } from './RevealSection';
 
-export function AboutBauet() {
+interface AboutBauetProps {
+  onExploreUniversity: () => void;
+}
+
+export function AboutBauet({ onExploreUniversity }: AboutBauetProps) {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
@@ -37,7 +41,7 @@ export function AboutBauet() {
                 {/* Circular Rotating Stamp Badge at Photo Intersection */}
                 <button
                   type="button"
-                  onClick={() => setModalOpen(true)}
+                  onClick={onExploreUniversity}
                   aria-label="Explore BAUET institutional charter and emblem"
                   className="group absolute z-20 left-[38%] sm:left-[40%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#174C3C] text-[#F5F7F3] border-2 border-[#C5A052]/65 shadow-[0_18px_40px_-12px_rgba(15,53,41,0.55)] flex items-center justify-center transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#C5A052]"
                 >
@@ -111,7 +115,7 @@ export function AboutBauet() {
 
                 <button
                   type="button"
-                  onClick={() => setModalOpen(true)}
+                  onClick={onExploreUniversity}
                   className="group inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold tracking-wide text-[#55645D] pb-1 border-b border-[#55645D]/35 hover:border-[#174C3C] hover:text-[#174C3C] transition-colors"
                 >
                   <span>Explore Our University</span>

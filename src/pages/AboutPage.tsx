@@ -312,7 +312,7 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
       </section>
 
       {/* 7. CAMPUS OVERVIEW (VIDEO HIGHLIGHT) */}
-      <section className="bg-[#174C3C] text-[#F5F7F3] py-16 sm:py-24">
+      <section className="bg-[#202522] text-[#F5F7F3] py-16 sm:py-24">
         <div className="editorial-container">
           <Reveal>
             <div className="max-w-2xl mb-10">

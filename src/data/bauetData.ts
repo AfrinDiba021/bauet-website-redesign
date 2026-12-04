@@ -117,13 +117,8 @@ export const NAV_ITEMS = [
   },
   {
     label: 'Academics',
-    href: '#faculties',
-    items: [
-      { label: 'Faculties & Departments', href: '#faculties', desc: 'Six academic faculties across engineering, business, law & sciences' },
-      { label: 'Undergraduate & Graduate Degrees', href: '#admissions-programs', desc: '10 UGC-approved bachelor’s & master’s programs' },
-      { label: 'BAUET Central Library', href: '#campus-life', desc: '15,000+ volumes, ACM digital library & UDL e-resources' },
-      { label: 'Academic Calendar & Regulations', href: 'https://bauet.ac.bd/academic/academic-calendar/', external: true, desc: 'Official semester schedules & policies' },
-    ],
+    href: '#/faculties',
+    items: [] as { label: string; href: string; desc: string; external?: boolean }[],
   },
   {
     label: 'Admissions',

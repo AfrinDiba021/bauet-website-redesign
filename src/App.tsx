@@ -13,18 +13,26 @@ import { NewsNotices } from './components/NewsNotices';
 import { AlumniStories } from './components/AlumniStories';
 import { Footer } from './components/Footer';
 import { AboutPage } from './pages/AboutPage';
+import { FacultyPage } from './pages/FacultyPage';
 
-type PageView = 'home' | 'about';
+type PageView = 'home' | 'about' | 'faculties';
 
 export function App() {
   const [page, setPage] = useState<PageView>(() =>
-    window.location.hash === '#/about' ? 'about' : 'home'
+    window.location.hash === '#/about'
+      ? 'about'
+      : window.location.hash === '#/faculties'
+        ? 'faculties'
+        : 'home'
   );
 
   useEffect(() => {
     const onHashChange = () => {
       if (window.location.hash === '#/about') {
         setPage('about');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (window.location.hash === '#/faculties') {
+        setPage('faculties');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         setPage('home');
@@ -38,6 +46,12 @@ export function App() {
     if (target === 'about') {
       window.location.hash = '#/about';
       setPage('about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'faculties') {
+      window.location.hash = '#/faculties';
+      setPage('faculties');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -65,6 +79,8 @@ export function App() {
       <main className="flex-1">
         {page === 'about' ? (
           <AboutPage onNavigateHome={() => navigateTo('home')} />
+        ) : page === 'faculties' ? (
+          <FacultyPage />
         ) : (
           <>
             {/* SECTION 03: Hero Section */}
@@ -74,7 +90,7 @@ export function App() {
             <UniversityAtAGlance />
 
             {/* SECTION 05: About BAUET */}
-            <AboutBauet />
+            <AboutBauet onExploreUniversity={() => navigateTo('about')} />
 
             {/* SECTION 06: Explore Our Faculties */}
             <ExploreFaculties />

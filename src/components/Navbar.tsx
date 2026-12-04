@@ -10,8 +10,8 @@ import {
 } from '../data/bauetData';
 
 interface NavbarProps {
-  onNavigate?: (target: 'home' | 'about', sectionHash?: string) => void;
-  currentPage?: 'home' | 'about';
+  onNavigate?: (target: 'home' | 'about' | 'faculties', sectionHash?: string) => void;
+  currentPage?: 'home' | 'about' | 'faculties';
 }
 
 export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
@@ -158,13 +158,17 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                         if (item.label === 'About' && onNavigate) {
                           onNavigate('about');
                           setOpenDropdown(null);
+                        } else if (item.label === 'Academics' && onNavigate) {
+                          onNavigate('faculties');
+                          setOpenDropdown(null);
                         } else if (hasDropdown) {
                           setOpenDropdown(isOpen ? null : item.label);
                         }
                       }}
                       aria-expanded={hasDropdown ? isOpen : undefined}
                       className={`inline-flex items-center gap-1 px-3.5 py-2 text-[13.5px] font-medium tracking-wide transition-colors ${
-                        (item.label === 'About' && currentPage === 'about') || isOpen
+                        (item.label === 'About' && currentPage === 'about') ||
+                        (item.label === 'Academics' && currentPage === 'faculties') || isOpen
                           ? 'text-[#174C3C]'
                           : 'text-[#26332D] hover:text-[#174C3C]'
                       }`}
@@ -194,6 +198,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                                   if (sub.href === '#/about') {
                                     e.preventDefault();
                                     onNavigate('about');
+                                  } else if (sub.href === '#/faculties') {
+                                    e.preventDefault();
+                                    onNavigate('faculties');
                                   } else if (sub.href.startsWith('#')) {
                                     e.preventDefault();
                                     onNavigate('home', sub.href);
@@ -280,6 +287,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                         if (item.label === 'About' && onNavigate) {
                           onNavigate('about');
                           setMobileOpen(false);
+                        } else if (item.label === 'Academics' && onNavigate) {
+                          onNavigate('faculties');
+                          setMobileOpen(false);
                         } else if (hasDropdown) {
                           setMobileExpanded(expanded ? null : item.label);
                         }
@@ -303,7 +313,16 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                             href={sub.href}
                             target={sub.external ? '_blank' : undefined}
                             rel={sub.external ? 'noopener noreferrer' : undefined}
-                            onClick={() => setMobileOpen(false)}
+                            onClick={(e) => {
+                              setMobileOpen(false);
+                              if (!sub.external && onNavigate && sub.href === '#/faculties') {
+                                e.preventDefault();
+                                onNavigate('faculties');
+                              } else if (!sub.external && onNavigate && sub.href === '#/about') {
+                                e.preventDefault();
+                                onNavigate('about');
+                              }
+                            }}
                             className="block py-1.5 text-sm text-[#26332D] hover:text-[#174C3C]"
                           >
                             {sub.label}
