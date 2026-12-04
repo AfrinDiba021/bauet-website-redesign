@@ -9,7 +9,12 @@ import {
   UNIVERSITY_INFO,
 } from '../data/bauetData';
 
-export function Navbar() {
+interface NavbarProps {
+  onNavigate?: (target: 'home' | 'about', sectionHash?: string) => void;
+  currentPage?: 'home' | 'about';
+}
+
+export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -116,6 +121,12 @@ export function Navbar() {
           {/* Official Emblem + BAUET Brand */}
           <a
             href="#top"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('home');
+              }
+            }}
             className="flex items-center gap-3 group shrink-0"
           >
             <img
@@ -132,28 +143,40 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-1">
             <nav aria-label="Main navigation" className="flex items-center">
               {NAV_ITEMS.map((item) => {
-                const isOpen = openDropdown === item.label;
+                const hasDropdown = item.items.length > 0;
+                const isOpen = hasDropdown && openDropdown === item.label;
                 return (
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setOpenDropdown(item.label)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onMouseEnter={() => hasDropdown && setOpenDropdown(item.label)}
+                    onMouseLeave={() => hasDropdown && setOpenDropdown(null)}
                   >
                     <button
                       type="button"
-                      onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                      aria-expanded={isOpen}
+                      onClick={() => {
+                        if (item.label === 'About' && onNavigate) {
+                          onNavigate('about');
+                          setOpenDropdown(null);
+                        } else if (hasDropdown) {
+                          setOpenDropdown(isOpen ? null : item.label);
+                        }
+                      }}
+                      aria-expanded={hasDropdown ? isOpen : undefined}
                       className={`inline-flex items-center gap-1 px-3.5 py-2 text-[13.5px] font-medium tracking-wide transition-colors ${
-                        isOpen ? 'text-[#174C3C]' : 'text-[#26332D] hover:text-[#174C3C]'
+                        (item.label === 'About' && currentPage === 'about') || isOpen
+                          ? 'text-[#174C3C]'
+                          : 'text-[#26332D] hover:text-[#174C3C]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 text-[#C5A052] transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
+                      {hasDropdown && (
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 text-[#C5A052] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      )}
                     </button>
 
                     {isOpen && (
@@ -165,7 +188,18 @@ export function Navbar() {
                               href={sub.href}
                               target={sub.external ? '_blank' : undefined}
                               rel={sub.external ? 'noopener noreferrer' : undefined}
-                              onClick={() => setOpenDropdown(null)}
+                              onClick={(e) => {
+                                setOpenDropdown(null);
+                                if (!sub.external && onNavigate) {
+                                  if (sub.href === '#/about') {
+                                    e.preventDefault();
+                                    onNavigate('about');
+                                  } else if (sub.href.startsWith('#')) {
+                                    e.preventDefault();
+                                    onNavigate('home', sub.href);
+                                  }
+                                }
+                              }}
                               className="group/item flex items-start justify-between gap-3 px-3.5 py-2.5 hover:bg-[#E5EDE7]/75 transition-colors"
                             >
                               <div>
@@ -236,20 +270,30 @@ export function Navbar() {
           <div className="lg:hidden border-t border-[#174C3C]/15 bg-[#F5F7F3] max-h-[80vh] overflow-y-auto">
             <div className="editorial-container py-4 space-y-1">
               {NAV_ITEMS.map((item) => {
-                const expanded = mobileExpanded === item.label;
+                const hasDropdown = item.items.length > 0;
+                const expanded = hasDropdown && mobileExpanded === item.label;
                 return (
                   <div key={item.label} className="border-b border-[#174C3C]/10 pb-1">
                     <button
                       type="button"
-                      onClick={() => setMobileExpanded(expanded ? null : item.label)}
+                      onClick={() => {
+                        if (item.label === 'About' && onNavigate) {
+                          onNavigate('about');
+                          setMobileOpen(false);
+                        } else if (hasDropdown) {
+                          setMobileExpanded(expanded ? null : item.label);
+                        }
+                      }}
                       className="w-full flex items-center justify-between py-2.5 text-left font-medium text-[#174C3C]"
                     >
                       <span>{item.label}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#C5A052] transition-transform ${
-                          expanded ? 'rotate-180' : ''
-                        }`}
-                      />
+                      {hasDropdown && (
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#C5A052] transition-transform ${
+                            expanded ? 'rotate-180' : ''
+                          }`}
+                        />
+                      )}
                     </button>
                     {expanded && (
                       <div className="pl-3 pb-2 space-y-1.5">

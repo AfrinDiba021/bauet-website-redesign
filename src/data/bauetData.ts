@@ -112,13 +112,8 @@ export const UTILITY_LINKS = [
 export const NAV_ITEMS = [
   {
     label: 'About',
-    href: '#about-bauet',
-    items: [
-      { label: 'About BAUET', href: '#about-bauet', desc: 'Institutional heritage & vision since 2015' },
-      { label: 'University at a Glance', href: '#at-a-glance', desc: 'Key academic figures & milestones' },
-      { label: 'Vice Chancellor’s Message', href: '#leadership-message', desc: 'Leadership vision & academic direction' },
-      { label: 'Official History & Governance', href: 'https://bauet.ac.bd/about/about-us/', external: true, desc: 'Syndicate, Academic Council & administration' },
-    ],
+    href: '#/about',
+    items: [] as { label: string; href: string; desc: string; external?: boolean }[],
   },
   {
     label: 'Academics',
