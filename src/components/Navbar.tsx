@@ -10,8 +10,8 @@ import {
 } from '../data/bauetData';
 
 interface NavbarProps {
-  onNavigate?: (target: 'home' | 'about' | 'faculties', sectionHash?: string) => void;
-  currentPage?: 'home' | 'about' | 'faculties';
+  onNavigate?: (target: 'home' | 'about' | 'faculties' | 'admission' | 'research', sectionHash?: string) => void;
+  currentPage?: 'home' | 'about' | 'faculties' | 'admission' | 'research';
 }
 
 export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
@@ -161,6 +161,12 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                         } else if (item.label === 'Academics' && onNavigate) {
                           onNavigate('faculties');
                           setOpenDropdown(null);
+                        } else if (item.label === 'Admissions' && onNavigate) {
+                          onNavigate('admission');
+                          setOpenDropdown(null);
+                        } else if (item.label === 'Research' && onNavigate) {
+                          onNavigate('research');
+                          setOpenDropdown(null);
                         } else if (hasDropdown) {
                           setOpenDropdown(isOpen ? null : item.label);
                         }
@@ -168,7 +174,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                       aria-expanded={hasDropdown ? isOpen : undefined}
                       className={`inline-flex items-center gap-1 px-3.5 py-2 text-[13.5px] font-medium tracking-wide transition-colors ${
                         (item.label === 'About' && currentPage === 'about') ||
-                        (item.label === 'Academics' && currentPage === 'faculties') || isOpen
+                        (item.label === 'Academics' && currentPage === 'faculties') ||
+                        (item.label === 'Admissions' && currentPage === 'admission') || isOpen
+                        || (item.label === 'Research' && currentPage === 'research')
                           ? 'text-[#174C3C]'
                           : 'text-[#26332D] hover:text-[#174C3C]'
                       }`}
@@ -201,6 +209,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                                   } else if (sub.href === '#/faculties') {
                                     e.preventDefault();
                                     onNavigate('faculties');
+                                  } else if (sub.href.startsWith('#/research')) {
+                                    e.preventDefault();
+                                    onNavigate('research');
                                   } else if (sub.href.startsWith('#')) {
                                     e.preventDefault();
                                     onNavigate('home', sub.href);
@@ -290,6 +301,14 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                         } else if (item.label === 'Academics' && onNavigate) {
                           onNavigate('faculties');
                           setMobileOpen(false);
+                        } else if (item.label === 'Admissions' && onNavigate) {
+                          onNavigate('admission');
+                          setMobileOpen(false);
+                        } else if (item.label === 'Research' && onNavigate) {
+                          onNavigate('research');
+                          setMobileOpen(false);
+                        } else if (item.label === 'Research' && hasDropdown) {
+                          setMobileExpanded(expanded ? null : item.label);
                         } else if (hasDropdown) {
                           setMobileExpanded(expanded ? null : item.label);
                         }
@@ -318,6 +337,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                               if (!sub.external && onNavigate && sub.href === '#/faculties') {
                                 e.preventDefault();
                                 onNavigate('faculties');
+                              } else if (!sub.external && onNavigate && sub.href.startsWith('#/research')) {
+                                e.preventDefault();
+                                onNavigate('research');
                               } else if (!sub.external && onNavigate && sub.href === '#/about') {
                                 e.preventDefault();
                                 onNavigate('about');

@@ -122,23 +122,13 @@ export const NAV_ITEMS = [
   },
   {
     label: 'Admissions',
-    href: '#admissions-programs',
-    items: [
-      { label: 'Winter-2026 Admission Open', href: '#admissions-programs', desc: 'Apply by 06 Jan 2027 · Test 10 Jan 2027' },
-      { label: 'Programs & Tuition Structure', href: '#admissions-programs', desc: 'Credit hours, semester fees & total cost' },
-      { label: 'Scholarships & Waivers', href: '#scholarships', desc: 'Up to 40% departmental & 100% merit waivers' },
-      { label: 'Apply Online Portal', href: 'https://admission.bauet.ac.bd/', external: true, desc: 'Official online admission application' },
-    ],
+    href: '#/admission',
+    items: [] as { label: string; href: string; desc: string; external?: boolean }[],
   },
   {
     label: 'Research',
-    href: '#research-innovation',
-    items: [
-      { label: 'Research Highlights', href: '#research-innovation', desc: 'AI, deep learning, biomedical & civil innovations' },
-      { label: 'BAUET Journal (ISSN 2521-5256)', href: 'http://journal.bauet.ac.bd/', external: true, desc: 'Peer-reviewed, DOI-indexed multidisciplinary journal' },
-      { label: 'SPICSON 2026 IEEE Conference', href: '#research-innovation', desc: 'International IEEE conference hosted at BAUET' },
-      { label: 'Faculty Research Areas', href: 'https://bauet.ac.bd/research/major-research-areas/', external: true, desc: 'Departmental expertise & ongoing grants' },
-    ],
+    href: '#/research',
+    items: [] as { label: string; href: string; desc: string; external?: boolean }[],
   },
   {
     label: 'Campus Life',

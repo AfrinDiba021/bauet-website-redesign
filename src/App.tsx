@@ -14,28 +14,30 @@ import { AlumniStories } from './components/AlumniStories';
 import { Footer } from './components/Footer';
 import { AboutPage } from './pages/AboutPage';
 import { FacultyPage } from './pages/FacultyPage';
+import { AdmissionPage } from './pages/AdmissionPage';
+import { ResearchDetailPage, ResearchPage } from './pages/ResearchPage';
 
-type PageView = 'home' | 'about' | 'faculties';
+type PageView = 'home' | 'about' | 'faculties' | 'admission' | 'research' | 'research-detail';
+
+function pageFromHash(): PageView {
+  const hash = window.location.hash;
+  if (hash === '#/about') return 'about';
+  if (hash === '#/faculties') return 'faculties';
+  if (hash === '#/admission') return 'admission';
+  if (hash === '#/research') return 'research';
+  if (hash.startsWith('#/research/')) return 'research-detail';
+  return 'home';
+}
 
 export function App() {
-  const [page, setPage] = useState<PageView>(() =>
-    window.location.hash === '#/about'
-      ? 'about'
-      : window.location.hash === '#/faculties'
-        ? 'faculties'
-        : 'home'
-  );
+  const [page, setPage] = useState<PageView>(pageFromHash);
 
   useEffect(() => {
     const onHashChange = () => {
-      if (window.location.hash === '#/about') {
-        setPage('about');
+      const nextPage = pageFromHash();
+      setPage(nextPage);
+      if (nextPage !== 'home' || !window.location.hash.startsWith('#')) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (window.location.hash === '#/faculties') {
-        setPage('faculties');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setPage('home');
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -52,6 +54,18 @@ export function App() {
     if (target === 'faculties') {
       window.location.hash = '#/faculties';
       setPage('faculties');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'admission') {
+      window.location.hash = '#/admission';
+      setPage('admission');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target === 'research') {
+      window.location.hash = '#/research';
+      setPage('research');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -74,13 +88,19 @@ export function App() {
       <TopUtilityBar />
 
       {/* SECTION 02: Sticky Main Navigation */}
-      <Navbar onNavigate={navigateTo} currentPage={page} />
+      <Navbar onNavigate={navigateTo} currentPage={page === 'research-detail' ? 'research' : page} />
 
       <main className="flex-1">
         {page === 'about' ? (
           <AboutPage onNavigateHome={() => navigateTo('home')} />
         ) : page === 'faculties' ? (
           <FacultyPage />
+        ) : page === 'admission' ? (
+          <AdmissionPage />
+        ) : page === 'research' ? (
+          <ResearchPage />
+        ) : page === 'research-detail' ? (
+          <ResearchDetailPage publicationId={decodeURIComponent(window.location.hash.slice('#/research/'.length))} />
         ) : (
           <>
             {/* SECTION 03: Hero Section */}
