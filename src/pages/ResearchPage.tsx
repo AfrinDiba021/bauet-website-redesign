@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Search, X } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import {
   PUBLICATION_TYPES,
   RESEARCH_DEPARTMENTS,
@@ -22,6 +22,7 @@ export function ResearchPage() {
   const [publicationType, setPublicationType] = useState<PublicationType | ''>('');
   const [sortOrder, setSortOrder] = useState<SortOrder>('latest');
   const [page, setPage] = useState(1);
+  const topicTabsRef = useRef<HTMLDivElement>(null);
 
   const filteredPublications = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -66,84 +67,88 @@ export function ResearchPage() {
     setPage(1);
   };
 
-  const selectClass = 'block min-w-0 w-full appearance-none border-0 border-b border-[#174C3C]/20 bg-transparent py-3 pr-7 text-xs text-[#26332D] outline-none transition-colors focus:border-[#C5A052]';
+  const selectClass = 'block h-full min-w-0 w-full border-0 bg-transparent pr-2 text-xs text-[#26332D] outline-none';
 
   return (
     <div className="bg-[#F5F7F3] text-[#26332D]">
-      <section className="bg-[#0F3529] py-16 text-[#F5F7F3] sm:py-24">
-        <div className="editorial-container grid gap-10 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-7">
-            <SectionEyebrow text="Research & Innovation" light />
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Discover Research.<br /><span className="text-[#D9BA76]">Explore Knowledge.</span></h1>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#E5EDE7]/80 sm:text-base">Explore research publications, academic studies, and innovative work contributed by BAUET students, faculty members, and researchers.</p>
-          </Reveal>
-          <Reveal delayMs={80} className="lg:col-span-5">
-            <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D9BA76]" htmlFor="research-hero-search">Search the research library</label>
-            <div className="mt-3 flex border border-[#F5F7F3]/25 bg-white">
-              <Search className="ml-4 mt-4 h-4 w-4 shrink-0 text-[#174C3C]" aria-hidden="true" />
-              <input id="research-hero-search" value={query} onChange={(event) => { setQuery(event.target.value); resetPage(); }} onKeyDown={(event) => { if (event.key === 'Enter') document.getElementById('research-library')?.scrollIntoView({ behavior: 'smooth' }); }} placeholder="Search research by title, author, keyword or topic..." className="min-w-0 flex-1 px-3 py-3.5 text-xs text-[#26332D] outline-none placeholder:text-[#55645D]/65" />
-              <button type="button" onClick={() => document.getElementById('research-library')?.scrollIntoView({ behavior: 'smooth' })} aria-label="View search results" className="bg-[#C5A052] px-4 text-[#0F3529] transition-colors hover:bg-[#D9BA76]"><ArrowRight className="h-4 w-4" /></button>
-            </div>
+      <section className="relative isolate overflow-hidden bg-[#0F3529] bg-cover bg-center py-20 text-[#F5F7F3] sm:py-28" style={{ backgroundImage: "linear-gradient(rgba(10, 38, 30, 0.78), rgba(10, 38, 30, 0.84)), url('/images/bauet/campus-hero.jpg')" }}>
+        <div className="editorial-container relative">
+          <Reveal className="mx-auto max-w-4xl text-center">
+            <div className="flex justify-center"><SectionEyebrow text="Research & Innovation" light /></div>
+            <h1 className="mt-5 font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Discover Research.<br /><span className="text-[#D9BA76]">Explore Knowledge.</span></h1>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5EDE7]/90 sm:text-base">Explore research publications, academic studies, and innovative work contributed by BAUET students, faculty members, and researchers.</p>
           </Reveal>
         </div>
       </section>
-      <section id="research-library" className="min-h-[70vh] py-16 sm:py-24">
+      <section id="research-library" className="min-h-[70vh] py-6 sm:py-8">
         <div className="editorial-container">
-          <Reveal className="pb-10 sm:pb-14">
-            <h1 className="flex items-center justify-center gap-4 text-center font-sans text-4xl font-normal tracking-tight text-[#172B27] sm:text-5xl lg:text-6xl"><span className="h-px w-12 bg-[#C5A052] sm:w-16" aria-hidden="true" />Research library</h1>
+          <Reveal className="pb-5 sm:pb-6">
+            <h1 className="flex items-center justify-center gap-3 text-center font-sans text-2xl font-normal tracking-tight text-[#172B27] sm:text-3xl lg:text-4xl"><span className="h-px w-9 bg-[#C5A052] sm:w-12" aria-hidden="true" />Research library</h1>
           </Reveal>
 
-          <div className="grid gap-x-8 gap-y-3 border-y border-[#174C3C]/12 py-5 sm:grid-cols-2 lg:grid-cols-[minmax(250px,2.1fr)_repeat(4,minmax(130px,1fr))]">
-            <label htmlFor="research-search" className="relative block sm:col-span-2 lg:col-span-1">
-              <span className="sr-only">Search research publications</span>
-              <Search className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#174C3C]" aria-hidden="true" />
-              <input id="research-search" value={query} onChange={(event) => { setQuery(event.target.value); resetPage(); }} placeholder="Search" className="w-full border-0 border-b border-transparent bg-transparent py-3 pl-7 pr-3 text-sm text-[#26332D] outline-none transition-colors placeholder:text-[#55645D] focus:border-[#C5A052]" />
-            </label>
-            <label className="relative block"><span className="sr-only">Sort by</span>
-              <select aria-label="Sort by" value={sortOrder} onChange={(event) => { setSortOrder(event.target.value as SortOrder); resetPage(); }} className={selectClass}>
-                <option value="latest">Sort by · Latest published</option><option value="oldest">Sort by · Oldest published</option><option value="title">Sort by · Title A–Z</option>
-              </select>
-            </label>
-            <label className="relative block"><span className="sr-only">Researcher</span>
-              <select aria-label="Researcher" value={researcherType} onChange={(event) => { setResearcherType(event.target.value as ResearcherType | ''); resetPage(); }} className={selectClass}>
-                <option value="">Researcher · All</option>{RESEARCHER_TYPES.map((item) => <option key={item} value={item}>{item}</option>)}
-              </select>
-            </label>
-            <label className="relative block"><span className="sr-only">Department</span>
-              <select aria-label="Department" value={department} onChange={(event) => { setDepartment(event.target.value); resetPage(); }} className={selectClass}>
-                <option value="">Departments · All</option>{RESEARCH_DEPARTMENTS.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
-            <label className="relative block"><span className="sr-only">Publication type</span>
-              <select aria-label="Publication type" value={publicationType} onChange={(event) => { setPublicationType(event.target.value as PublicationType | ''); resetPage(); }} className={selectClass}>
-                <option value="">Publication type · All</option>{PUBLICATION_TYPES.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
-          </div>
-
-          <div className="border-b border-[#174C3C]/12 py-5">
-            <div role="tablist" aria-label="Research topic" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              {[{ label: 'All topics', value: '' }, ...RESEARCH_TOPICS.map((item) => ({ label: item, value: item }))].map((item) => <button key={item.value || 'all'} type="button" role="tab" aria-selected={topic === item.value} onClick={() => { setTopic(item.value); resetPage(); }} className={`shrink-0 border-b-2 px-3 py-2.5 text-xs transition-colors ${topic === item.value ? 'border-[#C5A052] font-semibold text-[#174C3C]' : 'border-transparent text-[#55645D] hover:text-[#174C3C]'}`}>{item.label}</button>)}
+          <div className="grid items-end gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-[minmax(250px,2.1fr)_repeat(4,minmax(130px,1fr))]">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <label htmlFor="research-search" className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#718078]">Search</label>
+              <div className="relative flex h-11 items-center rounded-[6px] bg-[#E9ECE8] px-3">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#174C3C]" aria-hidden="true" />
+                <input id="research-search" value={query} onChange={(event) => { setQuery(event.target.value); resetPage(); }} placeholder="Titles, authors, keywords..." className="h-full w-full border-0 bg-transparent pl-6 pr-2 text-sm text-[#26332D] outline-none placeholder:text-[#55645D]" />
+              </div>
             </div>
+            <label className="block"><span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#718078]">Sort by</span>
+              <span className="block h-11 overflow-hidden rounded-[6px] bg-[#E9ECE8] px-3"><select aria-label="Sort by" value={sortOrder} onChange={(event) => { setSortOrder(event.target.value as SortOrder); resetPage(); }} className={selectClass}>
+                <option value="latest">Latest published</option><option value="oldest">Oldest published</option><option value="title">Title A–Z</option>
+              </select></span>
+            </label>
+            <label className="block"><span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#718078]">Researcher</span>
+              <span className="block h-11 overflow-hidden rounded-[6px] bg-[#E9ECE8] px-3"><select aria-label="Researcher" value={researcherType} onChange={(event) => { setResearcherType(event.target.value as ResearcherType | ''); resetPage(); }} className={selectClass}>
+                <option value="">All researchers</option>{RESEARCHER_TYPES.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select></span>
+            </label>
+            <label className="block"><span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#718078]">Department</span>
+              <span className="block h-11 overflow-hidden rounded-[6px] bg-[#E9ECE8] px-3"><select aria-label="Department" value={department} onChange={(event) => { setDepartment(event.target.value); resetPage(); }} className={selectClass}>
+                <option value="">All departments</option>{RESEARCH_DEPARTMENTS.map((item) => <option key={item}>{item}</option>)}
+              </select></span>
+            </label>
+            <label className="block"><span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#718078]">Publication type</span>
+              <span className="block h-11 overflow-hidden rounded-[6px] bg-[#E9ECE8] px-3"><select aria-label="Publication type" value={publicationType} onChange={(event) => { setPublicationType(event.target.value as PublicationType | ''); resetPage(); }} className={selectClass}>
+                <option value="">All publication types</option>{PUBLICATION_TYPES.map((item) => <option key={item}>{item}</option>)}
+              </select></span>
+            </label>
           </div>
 
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-5 flex items-center gap-3 border-b border-[#174C3C]/12 pb-4">
+            <button type="button" aria-label="Scroll topics left" onClick={() => topicTabsRef.current?.scrollBy({ left: -280, behavior: 'smooth' })} className="grid h-8 w-8 shrink-0 place-items-center border border-[#174C3C]/20 text-[#174C3C] transition-colors hover:bg-[#174C3C] hover:text-white"><ChevronLeft className="h-4 w-4" /></button>
+            <div ref={topicTabsRef} role="tablist" aria-label="Research topic" className="flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {[{ label: 'All topics', value: '' }, ...RESEARCH_TOPICS.map((item) => ({ label: item, value: item }))].map((item) => <button key={item.value || 'all'} type="button" role="tab" aria-selected={topic === item.value} onClick={() => { setTopic(item.value); resetPage(); }} className={`shrink-0 rounded-[5px] border px-4 py-2.5 text-xs transition-colors ${topic === item.value ? 'border-[#174C3C] bg-[#174C3C] font-semibold text-white' : 'border-[#174C3C]/25 bg-transparent text-[#55645D] hover:border-[#174C3C] hover:text-[#174C3C]'}`}>{item.label}</button>)}
+            </div>
+            <button type="button" aria-label="Scroll topics right" onClick={() => topicTabsRef.current?.scrollBy({ left: 280, behavior: 'smooth' })} className="grid h-8 w-8 shrink-0 place-items-center border border-[#174C3C]/20 text-[#174C3C] transition-colors hover:bg-[#174C3C] hover:text-white"><ChevronRight className="h-4 w-4" /></button>
+          </div>
+
+          <div className="mb-2 mt-2 flex flex-wrap items-center gap-2">
+            {query.trim() && <button type="button" onClick={() => { setQuery(''); resetPage(); }} className="inline-flex items-center gap-1.5 border border-[#174C3C]/15 bg-white px-2.5 py-1.5 text-[10px] text-[#174C3C]">Search: {query}<X className="h-3 w-3" /></button>}
+            {topic && <button type="button" onClick={() => { setTopic(''); resetPage(); }} className="inline-flex items-center gap-1.5 border border-[#174C3C]/15 bg-white px-2.5 py-1.5 text-[10px] text-[#174C3C]">Topic: {topic}<X className="h-3 w-3" /></button>}
+            {researcherType && <button type="button" onClick={() => { setResearcherType(''); resetPage(); }} className="inline-flex items-center gap-1.5 border border-[#174C3C]/15 bg-white px-2.5 py-1.5 text-[10px] text-[#174C3C]">Researcher: {researcherType}<X className="h-3 w-3" /></button>}
+            {department && <button type="button" onClick={() => { setDepartment(''); resetPage(); }} className="inline-flex items-center gap-1.5 border border-[#174C3C]/15 bg-white px-2.5 py-1.5 text-[10px] text-[#174C3C]">Department: {department}<X className="h-3 w-3" /></button>}
+            {publicationType && <button type="button" onClick={() => { setPublicationType(''); resetPage(); }} className="inline-flex items-center gap-1.5 border border-[#174C3C]/15 bg-white px-2.5 py-1.5 text-[10px] text-[#174C3C]">Type: {publicationType}<X className="h-3 w-3" /></button>}
+            {!hasFilters && <span className="text-[10px] text-[#718078]">No filters applied · showing all publications</span>}
+            {hasFilters && <button type="button" onClick={clearFilters} className="ml-auto text-[10px] font-semibold text-[#174C3C] underline decoration-[#C5A052] underline-offset-4">Clear all</button>}
+          </div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p aria-live="polite" className="text-xs text-[#55645D]"><strong className="text-[#174C3C]">{filteredPublications.length}</strong> matching {filteredPublications.length === 1 ? 'publication' : 'publications'} <span className="text-[#55645D]/70">· Page {pageCount ? page : 0} of {pageCount}</span></p>
-            {hasFilters && <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#174C3C] underline decoration-[#C5A052] underline-offset-4">Clear filters <X className="h-3 w-3" /></button>}
           </div>
 
-          {visiblePublications.length ? <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visiblePublications.length ? <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visiblePublications.map((publication, index) => <Reveal key={publication.id} delayMs={(index % 3) * 45} className="h-full">
-              <a href={`#/research/${publication.id}`} className="group flex h-full min-h-[330px] flex-col border border-[#174C3C]/12 bg-white p-5 transition-colors hover:border-[#C5A052]/70 sm:p-6">
-                <div className="flex items-start justify-between gap-3"><span className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#174C3C]"><BookOpen className="h-3.5 w-3.5 text-[#C5A052]" />{publication.topic}</span><span className="border border-[#C5A052]/40 px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-[#8A6B2F]">Illustrative placeholder</span></div>
-                <h3 className="mt-5 line-clamp-3 font-serif text-lg font-semibold leading-snug text-[#193B55] group-hover:text-[#174C3C]">{publication.title}</h3>
-                <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#55645D]">{publication.abstract}</p>
-                <dl className="mt-5 space-y-2 border-t border-[#174C3C]/10 pt-4 text-[10px] leading-relaxed">
-                  <div><dt className="inline font-semibold uppercase tracking-[0.08em] text-[#174C3C]">Researcher: </dt><dd className="inline text-[#55645D]">{publication.researcherType}</dd></div>
-                  <div><dt className="inline font-semibold uppercase tracking-[0.08em] text-[#174C3C]">Author: </dt><dd className="inline text-[#55645D]">{publication.authors.join(', ')}</dd></div>
-                  <div><dt className="inline font-semibold uppercase tracking-[0.08em] text-[#174C3C]">Department: </dt><dd className="inline text-[#55645D]">{publication.department}</dd></div>
-                </dl>
-                <div className="mt-auto flex items-end justify-between gap-3 pt-5"><div className="text-[10px] text-[#55645D]">{publication.publicationType} · {publication.publicationYear} (sample)</div><span className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold text-[#174C3C]">View research <ArrowUpRight className="h-3.5 w-3.5 text-[#C5A052]" /></span></div>
+              <a href={`#/research/${publication.id}`} className="group flex h-full min-h-[370px] flex-col overflow-hidden rounded-[15px] border border-[#174C3C]/12 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A052]/60 hover:shadow-[0_18px_45px_-28px_rgba(15,53,41,0.38)]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#E5EDE7]">
+                  <img src={publication.thumbnail || '/images/bauet/research-ocr.jpg'} alt={`${publication.topic} research`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-[6px] bg-[#F5F7F3]/95 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#174C3C]"><BookOpen className="h-3.5 w-3.5 text-[#C5A052]" />{publication.topic}</span>
+                </div>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="mt-4 line-clamp-3 font-serif text-xl font-semibold leading-snug text-[#193B55] transition-colors group-hover:text-[#174C3C]">{publication.title}</h3>
+                  <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[#55645D]">{publication.abstract}</p>
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#174C3C]/10 pt-5 text-[10px] text-[#718078]"><span className="flex min-w-0 items-center gap-2"><img src={publication.authorImage} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded-full object-cover" /><span className="line-clamp-2">By {publication.authors.join(', ')}</span></span><span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#174C3C]">Read publication <ArrowUpRight className="h-3.5 w-3.5 text-[#C5A052]" /></span></div>
+                </div>
               </a>
             </Reveal>)}
           </div> : <div className="border border-dashed border-[#174C3C]/20 bg-white px-6 py-16 text-center"><Search className="mx-auto h-7 w-7 text-[#C5A052]" /><h3 className="mt-4 font-serif text-xl font-semibold text-[#174C3C]">No publications found</h3><p className="mt-2 text-sm text-[#55645D]">Try another title, author, keyword, or filter selection.</p><button type="button" onClick={clearFilters} className="mt-5 border-b border-[#C5A052] pb-1 text-xs font-semibold text-[#174C3C]">Clear search and filters</button></div>}

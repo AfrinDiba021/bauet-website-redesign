@@ -16,8 +16,9 @@ import { AboutPage } from './pages/AboutPage';
 import { FacultyPage } from './pages/FacultyPage';
 import { AdmissionPage } from './pages/AdmissionPage';
 import { ResearchDetailPage, ResearchPage } from './pages/ResearchPage';
+import { AlumniPage } from './pages/AlumniPage';
 
-type PageView = 'home' | 'about' | 'faculties' | 'admission' | 'research' | 'research-detail';
+type PageView = 'home' | 'about' | 'faculties' | 'admission' | 'research' | 'research-detail' | 'alumni';
 
 function pageFromHash(): PageView {
   const hash = window.location.hash;
@@ -26,6 +27,7 @@ function pageFromHash(): PageView {
   if (hash === '#/admission') return 'admission';
   if (hash === '#/research') return 'research';
   if (hash.startsWith('#/research/')) return 'research-detail';
+  if (hash === '#/alumni') return 'alumni';
   return 'home';
 }
 
@@ -69,6 +71,12 @@ export function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    if (target === 'alumni') {
+      window.location.hash = '#/alumni';
+      setPage('alumni');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setPage('home');
     if (sectionHash) {
       window.location.hash = sectionHash;
@@ -101,6 +109,8 @@ export function App() {
           <ResearchPage />
         ) : page === 'research-detail' ? (
           <ResearchDetailPage publicationId={decodeURIComponent(window.location.hash.slice('#/research/'.length))} />
+        ) : page === 'alumni' ? (
+          <AlumniPage />
         ) : (
           <>
             {/* SECTION 03: Hero Section */}

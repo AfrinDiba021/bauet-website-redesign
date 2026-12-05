@@ -10,8 +10,8 @@ import {
 } from '../data/bauetData';
 
 interface NavbarProps {
-  onNavigate?: (target: 'home' | 'about' | 'faculties' | 'admission' | 'research', sectionHash?: string) => void;
-  currentPage?: 'home' | 'about' | 'faculties' | 'admission' | 'research';
+  onNavigate?: (target: 'home' | 'about' | 'faculties' | 'admission' | 'research' | 'alumni', sectionHash?: string) => void;
+  currentPage?: 'home' | 'about' | 'faculties' | 'admission' | 'research' | 'alumni';
 }
 
 export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
@@ -167,6 +167,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                         } else if (item.label === 'Research' && onNavigate) {
                           onNavigate('research');
                           setOpenDropdown(null);
+                        } else if (item.label === 'Alumni' && onNavigate) {
+                          onNavigate('alumni');
+                          setOpenDropdown(null);
                         } else if (hasDropdown) {
                           setOpenDropdown(isOpen ? null : item.label);
                         }
@@ -177,6 +180,7 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                         (item.label === 'Academics' && currentPage === 'faculties') ||
                         (item.label === 'Admissions' && currentPage === 'admission') || isOpen
                         || (item.label === 'Research' && currentPage === 'research')
+                        || (item.label === 'Alumni' && currentPage === 'alumni')
                           ? 'text-[#174C3C]'
                           : 'text-[#26332D] hover:text-[#174C3C]'
                       }`}
@@ -306,6 +310,9 @@ export function Navbar({ onNavigate, currentPage = 'home' }: NavbarProps) {
                           setMobileOpen(false);
                         } else if (item.label === 'Research' && onNavigate) {
                           onNavigate('research');
+                          setMobileOpen(false);
+                        } else if (item.label === 'Alumni' && onNavigate) {
+                          onNavigate('alumni');
                           setMobileOpen(false);
                         } else if (item.label === 'Research' && hasDropdown) {
                           setMobileExpanded(expanded ? null : item.label);
